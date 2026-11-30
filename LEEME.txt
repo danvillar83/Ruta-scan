@@ -1,0 +1,11 @@
+RUTA SCAN 2.2 — actualización de lectura
+
+Reemplaza TODOS los archivos del mismo sitio HTTPS donde instalaste Ruta Scan 2.1. No borres datos de Chrome. Antes de actualizar, exporta un respaldo JSON desde Paquetes. Cierra y vuelve a abrir; verifica que el encabezado diga v2.2. Si persiste v2.1, recarga el sitio desde Chrome y vuelve a abrir.
+
+PRUEBA: Inicio > Probar con una fotografía, o Cámara > Cámara HD del teléfono. Enfoca la etiqueta completa, no el paquete. Revisa los campos y el código individual. Si hay varios códigos, selecciona el del bulto. Si falla, despliega Ver texto leído (diagnóstico): distingue ausencia de texto de ausencia de dirección segura. No uses datos reales en reportes públicos.
+
+La v2.2 acepta direcciones sin encabezado Dirección, busca líneas cercanas a Destinatario y comuna (incluidas comunas repetidas), intenta recortes ampliados y conserva el texto de cada intento para diagnóstico temporal. La lectura se hace localmente con Tesseract.js; necesita conexión inicial para descargar biblioteca y modelo. No se incorpora servicio de OCR de pago. La cámara HD usa la cámara del sistema si el navegador lo permite.
+
+Se conservan las dos fotografías del flujo (la primera se usa temporalmente; solo se guarda la del paquete completo), cotejo por domicilio con Excel, agrupación, códigos únicos, avisos, exportaciones CSV y respaldo JSON. La base local IndexedDB conserva el mismo nombre; no hay importador JSON. No se garantiza reconocimiento en todas las etiquetas. No es APK ni optimizador de rutas. No usar conduciendo.
+
+Se verificó sintaxis JS y lógica de extracción con textos simulados. No se probó OCR real ni cámara en Android.
