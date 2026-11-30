@@ -1,11 +1,26 @@
-RUTA SCAN 2.2 — actualización de lectura
+RUTA SCAN 2.2 — DOBLE CAPTURA AUTOMÁTICA
 
-Reemplaza TODOS los archivos del mismo sitio HTTPS donde instalaste Ruta Scan 2.1. No borres datos de Chrome. Antes de actualizar, exporta un respaldo JSON desde Paquetes. Cierra y vuelve a abrir; verifica que el encabezado diga v2.2. Si persiste v2.1, recarga el sitio desde Chrome y vuelve a abrir.
+ACTUALIZACIÓN
+1. Exporta el respaldo JSON de la versión anterior y consérvalo en privado. No borres los datos del navegador: no hay importador de respaldos todavía.
+2. Descomprime este ZIP y reemplaza TODOS los archivos en el mismo sitio HTTPS de la versión 2.1. Si usas GitHub Pages, publica solo los archivos de la app, nunca fotos ni el Excel de clientes.
+3. Cierra y vuelve a abrir la app. Comprueba que el encabezado indique v2.2. Si aún dice v2.1, recarga el sitio y vuelve a abrir. La caché se actualiza al activar el nuevo service worker. IndexedDB conserva la misma base de datos y origen.
 
-PRUEBA: Inicio > Probar con una fotografía, o Cámara > Cámara HD del teléfono. Enfoca la etiqueta completa, no el paquete. Revisa los campos y el código individual. Si hay varios códigos, selecciona el del bulto. Si falla, despliega Ver texto leído (diagnóstico): distingue ausencia de texto de ausencia de dirección segura. No uses datos reales en reportes públicos.
+MODO CÁMARA
+- Importa Excel (opcional) y pulsa Iniciar cámara. Concede permiso.
+- Apunta a la etiqueta completa, incluidos dirección, comuna y código/QR. Mantén el teléfono quieto hasta que dispare. El vídeo solo se usa para estimar estabilidad, luz y nitidez; el OCR y lector QR procesan una fotografía independiente.
+- Intenta ImageCapture.takePhoto() con la resolución máxima ofrecida por el dispositivo. Si no se admite o falla, usa el fotograma de vídeo de respaldo. En diagnóstico se indica el origen. La imagen para OCR se limita a 4200 píxeles en su lado mayor; el preprocesamiento OCR es el de v2.1. Las fotos guardadas se comprimen y limitan a 2000 píxeles.
+- Si existe coincidencia inequívoca con una fila pendiente del Excel y un único código no registrado, pasa automáticamente a la foto amplia. Sin Excel, con códigos ambiguos, posibles extras o dirección dudosa, revisa y confirma manualmente.
+- Espera la indicación de voz y aleja la cámara manteniendo la MISMA caja. La segunda captura se activa cuando cambia suficientemente la escena y queda estable. Es una heurística: no identifica los bordes de la caja ni garantiza que se vea completa. Puedes disparar manualmente si no se activa o repetir la foto.
+- Por defecto confirma la foto amplia antes de guardar. En Ajustes puedes activar el guardado automático experimental; solo guarda sin confirmación cuando la segunda foto fue automática y no hay discrepancia de cantidad con el Excel (o no hay Excel). Comprueba los encuadres antes de usarlo en una jornada completa.
+- Si la cámara integrada no funciona bien, usa Cámara del teléfono (alternativa) o Galería. Ambas procesan la fotografía por la misma vía. Con fotos externas, confirma dirección y código y selecciona la segunda imagen.
 
-La v2.2 acepta direcciones sin encabezado Dirección, busca líneas cercanas a Destinatario y comuna (incluidas comunas repetidas), intenta recortes ampliados y conserva el texto de cada intento para diagnóstico temporal. La lectura se hace localmente con Tesseract.js; necesita conexión inicial para descargar biblioteca y modelo. No se incorpora servicio de OCR de pago. La cámara HD usa la cámara del sistema si el navegador lo permite.
+CARGA POR PAREJAS
+En Inicio, selecciona varias fotografías (cantidad par). Se ordenan por fecha de modificación y nombre; revisa y corrige el orden mediante flechas antes de procesar: etiqueta, paquete, etiqueta, paquete. Cada dirección y foto amplia requieren confirmación. Puedes omitir una pareja incorrecta sin guardar. No supone que el orden de selección de Android sea fiable. No se suben las fotos a un servidor.
 
-Se conservan las dos fotografías del flujo (la primera se usa temporalmente; solo se guarda la del paquete completo), cotejo por domicilio con Excel, agrupación, códigos únicos, avisos, exportaciones CSV y respaldo JSON. La base local IndexedDB conserva el mismo nombre; no hay importador JSON. No se garantiza reconocimiento en todas las etiquetas. No es APK ni optimizador de rutas. No usar conduciendo.
+COTEJO Y REGISTRO
+- Dirección, comuna, unidad (cuando corresponda), código único y foto del paquete completo. No se guarda la imagen de la etiqueta ni texto OCR bruto.
+- El código impreso o QR identifica al paquete; si es de pedido compartido, añade el número de bulto o usa un identificador individual. Se rechazan códigos duplicados. La unicidad real del código requiere verificación del usuario.
+- Excel Recíbelo: columnas address y Alias. Cotejo por dirección y número de filas, no por código (Excel no contiene códigos). Se agrupan paquetes del mismo domicilio y se muestran faltantes/adicionales. Exportación CSV de paradas no incluye fotos. Respaldo JSON incluye fotos, sin importador todavía.
 
-Se verificó sintaxis JS y lógica de extracción con textos simulados. No se probó OCR real ni cámara en Android.
+REQUISITOS Y LÍMITES
+Chrome Android moderno, HTTPS, permisos de cámara; conexión inicial para bibliotecas OCR/QR (Tesseract.js, jsQR) y modelo español. Procesamiento en el navegador. Voz, sonido y vibración dependen del navegador/dispositivo. No usar al conducir. No se garantiza el reconocimiento ni el funcionamiento sin conexión; ajusta el encuadre y usa el modo manual cuando sea necesario. No incluye optimización de rutas ni integración de fotos con Circuit. No es APK. No está publicada.
